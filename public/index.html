@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema Beneficente</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>SISTEMA BENEFICENTE</h1>
+    <h2>Cadastro de Beneficiários</h2>
+
+    <form id="form-cadastro" autocomplete="off">
+      <label for="nome">Nome</label>
+      <input id="nome" type="text" placeholder="Digite o nome" required>
+
+      <label for="cpf">CPF</label>
+      <input id="cpf" type="text" placeholder="Digite o CPF" maxlength="14" inputmode="numeric">
+
+      <label for="telefone">Telefone</label>
+      <input id="telefone" type="text" placeholder="Digite o telefone" maxlength="15" inputmode="tel">
+
+      <label for="renda">Renda Familiar</label>
+      <input id="renda" type="number" min="0" step="0.01" placeholder="Digite a renda familiar">
+
+      <button type="submit" class="btn-cadastrar">Cadastrar</button>
+    </form>
+
+    <h3>Beneficiários Cadastrados</h3>
+    <div class="tabela-wrap">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Nome</th><th>CPF</th><th>Telefone</th><th>Renda Familiar</th><th>Ações</th></tr>
+        </thead>
+        <tbody id="lista"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <div id="modal-editar" class="overlay" hidden>
+    <div class="modal">
+      <div class="modal-topo">
+        <h4>Editar Beneficiário</h4>
+        <button type="button" class="fechar" data-fechar>&times;</button>
+      </div>
+      <form id="form-editar" autocomplete="off">
+        <label for="e-nome">Nome</label>
+        <input id="e-nome" type="text" required>
+        <label for="e-cpf">CPF</label>
+        <input id="e-cpf" type="text" maxlength="14" inputmode="numeric">
+        <label for="e-telefone">Telefone</label>
+        <input id="e-telefone" type="text" maxlength="15" inputmode="tel">
+        <label for="e-renda">Renda Familiar</label>
+        <input id="e-renda" type="number" min="0" step="0.01">
+        <div class="modal-acoes">
+          <button type="button" class="btn-cancelar" data-fechar>Cancelar</button>
+          <button type="submit" class="btn-editar">Salvar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-excluir" class="overlay" hidden>
+    <div class="modal modal-pequeno">
+      <h4 class="titulo-excluir">Excluir Beneficiário</h4>
+      <p>Tem certeza que deseja excluir este beneficiário?</p>
+      <p>Esta ação não pode ser desfeita.</p>
+      <div class="modal-acoes">
+        <button type="button" class="btn-cancelar" data-fechar>Cancelar</button>
+        <button type="button" id="confirmar-excluir" class="btn-excluir">Excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
