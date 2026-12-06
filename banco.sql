@@ -20,7 +20,7 @@ CREATE TABLE clientes (
     renda     NUMERIC(12,2) CHECK (renda IS NULL OR renda >= 0)
 );
 
--- Dados de exemplo (os mesmos do preview). Apague se não quiser.
+-- Dados de exemplo (os mesmos do preview)
 INSERT INTO clientes (nome, cpf, telefone, renda) VALUES
     ('João Santos',   '111.000.999-88', '(11) 97777-1111', 600.00),
     ('Maria Oliveira','222.111.000-99', '(11) 98888-2222', 750.00),

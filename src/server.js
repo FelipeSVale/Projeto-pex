@@ -26,7 +26,7 @@ const pool = url
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '..', 'public')));
 
-// Converte o NUMERIC do Postgres (vem como texto) em número
+// Converte o NUMERIC do Postgres (vem como texto)
 const formatar = (r) => ({ ...r, renda: r.renda === null ? null : Number(r.renda) });
 
 // Limpa e valida os dados recebidos
